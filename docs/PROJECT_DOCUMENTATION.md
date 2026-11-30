@@ -241,6 +241,10 @@ AccessAble/
 │   ├── tests/                # Backend regression/API tests
 │   ├── .env.example          # Safe configuration template
 │   └── requirements.txt
+├── .env.example              # Optional local Docker Compose values (demo-only key)
+├── docker-compose.yml        # Local frontend/backend startup and persistence
+├── Dockerfile                # Frontend development container
+├── backend/Dockerfile         # FastAPI container
 ├── src/
 │   ├── auth/                 # API helpers and authentication context
 │   ├── components/           # Shared navigation, cards, maps, auth guards
@@ -314,6 +318,18 @@ Open the URL Vite prints, normally `http://localhost:5173`. Keep both backend an
 | `VITE_API_BASE_URL` | No | API origin for a separately hosted frontend; local Vite proxy is used when unset |
 
 Never put backend secrets in frontend source code or commit `.env`.
+
+### Run the complete app with Docker Compose
+
+With Docker Desktop running, execute this from the repository root:
+
+```powershell
+docker compose up --build
+```
+
+Open `http://localhost:3000`. The frontend is published on host port 3000, the API on port 8000, and the backend health check gates frontend startup. SQLite and uploaded photos are stored in the named `accessable-data` volume. Gemini is optional; without `GEMINI_API_KEY`, the assistant uses the sample-data fallback. Compose supplies a local-demo signing key when none is provided; replace it before any shared or production deployment. No `.env` file is needed to start the demo. `.env.example` is an optional template for local Compose settings, not a production secret source.
+
+Stop containers with `docker compose down`. This preserves the named data volume. Use `docker compose down --volumes` only when intentionally deleting the persisted demo database and photos.
 
 ## 9. Testing and quality checks
 

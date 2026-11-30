@@ -76,6 +76,26 @@ Open the local URL printed by Vite (normally `http://localhost:5173`). Vite prox
 
 For a separately hosted frontend, set `VITE_API_BASE_URL` to the API origin before building. Configure the API's `ACCESSABLE_CORS_ORIGINS` to the frontend origin.
 
+## Run with Docker Compose
+
+Install Docker Desktop, then from the project root run:
+
+```powershell
+docker compose up --build
+```
+
+Open `http://localhost:3000`. The frontend container serves the Vite app on port 5173, published as host port 3000; `/api` requests are proxied to the backend container. The API is also available on port 8000. Compose waits for the backend health check before starting the frontend. SQLite data and report photos persist in the `accessable-data` Docker volume.
+
+No `.env` file or Gemini key is required. Without `GEMINI_API_KEY`, the assistant uses its labelled sample-data fallback. The Compose default signing key is **for local demonstration only**; configure a unique `ACCESSABLE_SECRET_KEY` for any shared or deployed environment. Optional Compose variables can be provided in a root `.env` file; [.env.example](./.env.example) contains demo-only values for local Compose use.
+
+Stop the containers with `Ctrl+C`, then remove the containers while preserving the database volume with:
+
+```powershell
+docker compose down
+```
+
+To delete the persisted demo database and uploaded photos as well, use `docker compose down --volumes`.
+
 ## Accessibility score
 
 The score is the sum of the weights for facilities listed as available; missing facilities contribute zero. It is deterministic, not randomized.
